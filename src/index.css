@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #EAE7E0;
+  --paper-hud: rgba(247, 245, 240, 0.84);
+  --paper-solid: #F7F5F0;
+  --ink: #1C1B19;
+  --ink-muted: #68635A;
+  --brass: #B8864B;
+  --hairline: rgba(28, 27, 25, 0.13);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+.font-serif-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-sans-ui {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.monograph-hud {
+  background: var(--paper-hud);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--hairline);
+}
+
+@keyframes pinPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.pin-pulse-ring {
+  animation: pinPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes hairlineReveal {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.hairline-reveal {
+  transform-origin: left center;
+  animation: hairlineReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom subtle scrollbars for SpecsDrawer */
+.monograph-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.monograph-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.monograph-scroll::-webkit-scrollbar-thumb {
+  background: rgba(28, 27, 25, 0.16);
+  border-radius: 999px;
+}
